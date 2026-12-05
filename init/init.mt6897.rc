@@ -43,6 +43,13 @@ on charger
     write /sys/class/leds/lcd-backlight/trigger "backlight-drm"
 
 on fs
+    # Disable UFS WriteBooster, clock scaling and auto-hibern8 before /data mount
+    write /sys/devices/platform/soc/112b0000.ufshci/attributes/wb_flush_during_h8 0
+    write /sys/devices/platform/soc/112b0000.ufshci/wb_on 0
+    write /sys/devices/platform/soc/112b0000.ufshci/clkscale_enable 0
+    write /sys/devices/platform/soc/112b0000.ufshci/auto_hibern8 0
+    write /sys/devices/platform/soc/112b0000.ufshci/clkgate_enable 0
+
     mount_all --early
 
     # mount rescue
